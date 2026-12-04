@@ -329,9 +329,11 @@ message("Kallisto files found: ", length(files))
 # ------------------------------------------------------------
 message("\nImporting Kallisto data...")
 txi <- tximport::tximport(
-files,
-type = "kallisto",
-tx2gene = tx2gene
+  files,
+  type = "kallisto",
+  tx2gene = tx2gene,
+  ignoreTxVersion = TRUE,
+  ignoreAfterBar = FALSE
 )
 # ------------------------------------------------------------
 # 8. Create DESeq2 object
